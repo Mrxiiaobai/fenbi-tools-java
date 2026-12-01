@@ -1,0 +1,134 @@
+.solution-container {
+  border: 1px dashed var(--card-border-color);
+}
+
+.solution-answer-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+
+  > span { white-space: nowrap; }
+}
+
+.keypoints {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  .keypoints-label {
+    margin-right: 4px;
+    font-weight: bold;
+  }
+}
+
+.question-container {
+  position: relative;
+  padding-top: 32px;
+
+  .top-bar {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+  }
+
+  .study-timer-button {
+    min-width: 112px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .paper-answer-title {
+    margin: 0 0 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--card-border-color);
+    border-radius: 4px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .answer-mode-row {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .question-item {
+    margin-bottom: 10px;
+  }
+
+  .question-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .single-question-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+
+    span {
+      min-width: 56px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .draw_button {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 999;
+  }
+
+  .error-practice-pagination {
+    margin: 16px 0 4px;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.error-question-page {
+  .error-question-header {
+    margin-bottom: 10px;
+  }
+
+  .error-question-title {
+    font-weight: 600;
+  }
+
+  .error-question-subtitle {
+    margin-top: 4px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+  }
+
+  .error-tree-container {
+    margin-bottom: 12px;
+
+    .error-tree-node-title {
+      width: 100%;
+      min-height: 24px;
+      line-height: 24px;
+    }
+
+    .error-tree-node-text {
+      line-height: 24px;
+    }
+
+    .error-tree-node-action.ant-btn {
+      height: 24px !important;
+      min-height: 24px;
+      padding: 0 8px;
+      line-height: 22px;
+    }
+  }
+}

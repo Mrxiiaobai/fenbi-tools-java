@@ -1,0 +1,23 @@
+plugins { id 'java' }
+group = 'dev.fenbi'
+version = '1.1.0'
+def platform = providers.gradleProperty('ideaHome').orElse(providers.environmentVariable('IDEA_HOME')).getOrElse('/Applications/IntelliJ IDEA CE.app/Contents')
+dependencies {
+    compileOnly fileTree(dir: "${platform}/lib", include: ['*.jar'])
+    compileOnly fileTree(dir: "${platform}/plugins/jcef-plugin/lib", include: ['**/*.jar'])
+    testImplementation fileTree(dir: "${platform}/lib", include: ['*.jar'])
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(17) }
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+tasks.register('contractTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.fenbi.idea.Contracts'
+}
+check.dependsOn contractTest
+tasks.register('buildPlugin', Zip) {
+    dependsOn jar
+    from(tasks.jar) { into 'fenbi-java/lib' }
+    archiveFileName = "fenbi-java-${project.version}.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+}

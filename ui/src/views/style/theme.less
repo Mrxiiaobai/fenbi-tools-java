@@ -1,0 +1,49 @@
+:root {
+  --primary-color: #ffffff;
+  --primary-backgroundColor: #21222b;
+  --primary-fontSize: 12px;
+  --answer-correct-color: #30c9a1;
+  --answer-wrong-color: #ff4d4f;
+  --button-border-color: #ffffff;
+  --card-border-color: #ffffff;
+}
+
+*:where(:not(.disguise-overlay):not(.disguise-overlay *)) {
+  color: var(--primary-color) !important;
+  font-size: var(--primary-fontSize);
+
+  &::placeholder {
+    color: var(--primary-color) !important;
+  }
+
+  img {
+    background: #ffffff !important;
+  }
+}
+
+*:where(:not(img):not(.ant-switch):not(.ant-switch *):not(.ant-color-picker-panel *):not(
+    .ant-color-picker-color-block *
+  ):not(.bg_transparent):not(.bg_transparent *):not(.disguise-overlay):not(
+    .disguise-overlay *
+  )) {
+  background: var(--primary-backgroundColor) !important;
+}
+
+.ant-btn,
+.ant-select-selector {
+  border-color: var(--button-border-color) !important;
+}
+
+.ant-card,
+.card-border {
+  border-color: var(--card-border-color) !important;
+}
+.bg_transparent,
+.bg_transparent * {
+  background: transparent !important;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+}

@@ -1,0 +1,10 @@
+.idea/
+.gradle/
+build/
+node_modules/
+*.iml
+.DS_Store
+/src/main/resources/dev/fenbi/idea/board-endpoint.txt
+.env
+.env.*
+__pycache__/
