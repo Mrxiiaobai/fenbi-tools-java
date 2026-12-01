@@ -3,7 +3,7 @@
   <idea-version since-build="222.3345.118" until-build="263.*"/>
   <depends>com.intellij.modules.platform</depends>
   <depends optional="true" config-file="fenbi-jcef.xml">com.intellij.modules.jcef</depends>
-  <description>非官方粉笔学习工具：在 IDEA 中练习、查看解析、管理错题和收藏。</description>
+  <description>Fenbi Tools is an unofficial study plugin for IntelliJ IDEA. 在 IDEA 中练习、查看解析、管理错题和收藏。</description>
   <extensions defaultExtensionNs="com.intellij">
     <toolWindow id="Fenbi" anchor="right" factoryClass="dev.fenbi.idea.FenbiWindow" icon="/META-INF/pluginIcon.svg"/>
     <applicationConfigurable id="fenbi.account" displayName="Fenbi Tools" instance="dev.fenbi.idea.AccountSettings"/>
