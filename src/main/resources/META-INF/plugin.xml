@@ -3,7 +3,15 @@
   <idea-version since-build="222.3345.118" until-build="263.*"/>
   <depends>com.intellij.modules.platform</depends>
   <depends optional="true" config-file="fenbi-jcef.xml">com.intellij.modules.jcef</depends>
-  <description>Fenbi Tools is an unofficial study plugin for IntelliJ IDEA. 在 IDEA 中练习、查看解析、管理错题和收藏。</description>
+  <description><![CDATA[Fenbi Tools is an unofficial study plugin for IntelliJ IDEA. 在 IDEA 中练习、查看解析、管理错题和收藏。
+    <h3>免责声明</h3>
+    <p>本插件为个人开发的非官方学习辅助工具，与粉笔及其关联公司不存在任何官方关系、授权关系或合作关系</p>
+    <p>本插件不用于绕过登录、会员权限、验证码、风控、限流或其他技术措施。用户应确保其使用行为符合相关法律法规以及粉笔平台的用户协议。</p>
+    <p>本插件仅用于用户主动触发的本地请求，不会恶意调用，本插件不以任何形式收费。</p>
+    <p>用户不得使用本插件进行批量抓取、复制、缓存、导出、传播、售卖粉笔平台内容，或从事任何侵犯第三方权益、违反平台协议、影响平台正常运行的行为。</p>
+    <p>因用户违反法律法规、平台协议或第三方权益而产生的后果，由用户自行承担。</p>
+    <p>如权利人认为本插件存在不当使用其权益的情形，请通过 邮箱：1184254139@qq.com 联系，开发者将在核实后及时调整、下线或移除相关功能。</p>
+  ]]></description>
   <extensions defaultExtensionNs="com.intellij">
     <toolWindow id="Fenbi" anchor="right" factoryClass="dev.fenbi.idea.FenbiWindow" icon="/META-INF/pluginIcon.svg"/>
     <applicationConfigurable id="fenbi.account" displayName="Fenbi Tools" instance="dev.fenbi.idea.AccountSettings"/>
