@@ -77,10 +77,6 @@ public final class FenbiWindow implements ToolWindowFactory, DumbAware {
       return !AccountSettings.cookie().isBlank();
     }
 
-    public boolean shareResults() {
-      return AccountSettings.sharing();
-    }
-
     public JsonObject settings() {
       return AccountSettings.appearance();
     }

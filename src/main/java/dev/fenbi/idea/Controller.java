@@ -16,8 +16,6 @@ interface Host {
 
   void saveSettings(JsonObject update);
 
-  boolean shareResults();
-
   void open(URI uri);
 
   default boolean localPlayer(URI uri) {
@@ -117,7 +115,7 @@ final class Controller {
         case "getSolution", "submit" -> {
           boolean submit = command.equals("submit");
           var data = service.solution(category, params, submit);
-          if (submit && !Quiz.essay(category) && host.shareResults()) {
+          if (submit && !Quiz.essay(category)) {
             data.addProperty(
                 "leaderboardSubmissionId",
                 register(hash(category + ":" + need(params, "combineKey"))));
@@ -177,7 +175,7 @@ final class Controller {
           boolean review = command.equals("getErrorPracticeSolution"),
               collection = command.equals("getCollectionPracticeQuestion");
           var data = service.practice(category, params, collection, review);
-          if (!review && host.shareResults())
+          if (!review)
             data.addProperty(
                 "leaderboardSubmissionId", register(hash(UUID.randomUUID().toString())));
           events.add(
@@ -189,9 +187,8 @@ final class Controller {
         }
         case "gradePractice" -> {
           var result = service.grade(params);
-          if (host.shareResults())
-            result.addProperty(
-                "leaderboardSubmissionId", register(hash(need(params, "practiceSession"))));
+          result.addProperty(
+              "leaderboardSubmissionId", register(hash(need(params, "practiceSession"))));
           events.add(event("practiceGraded", result));
           if (result.has("cleanupWarning"))
             events.add(event("message", obj("message", text(result, "cleanupWarning"))));
@@ -245,7 +242,7 @@ final class Controller {
         case "getLeaderboard" -> {
           String sort = "winRate".equals(text(params, "sort")) ? "winRate" : "quantity";
           String user = "";
-          if (host.shareResults() && host.signedIn())
+          if (host.signedIn())
             try {
               user = text(profile(), "userId");
             } catch (Exception ignored) {
@@ -270,7 +267,7 @@ final class Controller {
         }
         case "reportLeaderboardResult" -> {
           String id = need(params, "submissionId");
-          if (!host.shareResults() || !submissions.containsKey(id)) break;
+          if (!submissions.containsKey(id)) break;
           if (!submissions.get(id)) {
             int count = number(params, -1, "questionCount"),
                 correct = number(params, -1, "correctCount");

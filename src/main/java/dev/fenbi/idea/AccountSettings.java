@@ -16,15 +16,11 @@ public final class AccountSettings implements Configurable {
   private static final CredentialAttributes ACCOUNT =
       new CredentialAttributes("Fenbi Tools / fenbi.com");
   private JPasswordField secret;
-  private JCheckBox forget, share;
+  private JCheckBox forget;
   private JPanel panel;
 
   static String cookie() {
     return Objects.requireNonNullElse(PasswordSafe.getInstance().getPassword(ACCOUNT), "");
-  }
-
-  static boolean sharing() {
-    return PropertiesComponent.getInstance().getBoolean(PREFIX + "share", false);
   }
 
   private static JsonObject defaults() {
@@ -94,14 +90,12 @@ public final class AccountSettings implements Configurable {
     secret = new JPasswordField(40);
     PropertiesComponent.getInstance().unsetValue(PREFIX + "board");
     forget = new JCheckBox("删除已保存的 Cookie");
-    share = new JCheckBox("参加排行榜并上报新交卷的客观题成绩");
     for (JComponent component :
         List.of(
             new JLabel("粉笔 Cookie（留空保留原值，使用 IDEA 凭据库保存）"),
             secret,
             forget,
-            share,
-            new JLabel("启用后仅提交昵称、哈希标识、交卷时间及题量统计，不发送 Cookie 或题目。"))) {
+            new JLabel("交卷成绩默认参加排行榜，仅提交昵称、哈希标识、交卷时间及题量统计，不发送 Cookie 或题目。"))) {
       component.setAlignmentX(0);
       component.setMaximumSize(
           new java.awt.Dimension(Integer.MAX_VALUE, component.getPreferredSize().height + 4));
@@ -115,8 +109,7 @@ public final class AccountSettings implements Configurable {
   public boolean isModified() {
     return secret != null
         && (secret.getDocument().getLength() > 0
-            || forget.isSelected()
-            || share.isSelected() != sharing());
+            || forget.isSelected());
   }
 
   public void apply() throws ConfigurationException {
@@ -134,14 +127,12 @@ public final class AccountSettings implements Configurable {
     } finally {
       Arrays.fill(chars, '\0');
     }
-    PropertiesComponent.getInstance().setValue(PREFIX + "share", share.isSelected(), false);
     reset();
   }
 
   public void reset() {
     if (secret == null) return;
     secret.setText("");
-    share.setSelected(sharing());
     forget.setSelected(false);
   }
 
@@ -149,7 +140,6 @@ public final class AccountSettings implements Configurable {
     if (secret != null) secret.setText("");
     panel = null;
     secret = null;
-    share = null;
     forget = null;
   }
 }

@@ -13,7 +13,7 @@ public final class Contracts {
 
   static final class Fixture implements Transport, Host {
     final List<Request> calls = new ArrayList<>();
-    boolean signed = true, share = true, failSave = false, failBoard = false;
+    boolean signed = true, failSave = false, failBoard = false;
     JsonElement answer = obj("type", 201, "choice", "0");
 
     public boolean signedIn() {
@@ -25,10 +25,6 @@ public final class Contracts {
     }
 
     public void saveSettings(JsonObject update) {}
-
-    public boolean shareResults() {
-      return share;
-    }
 
     public void open(URI uri) {}
 
@@ -294,10 +290,10 @@ public final class Contracts {
                         "correctCount",
                         "winRate")),
         "private idempotent board upload");
-    fixture.share = false;
     verify(
-        !object(response(controller, "submit", params, "solution")).has("leaderboardSubmissionId"),
-        "participation off");
+        object(response(controller, "submit", params, "solution")).has("leaderboardSubmissionId"),
+        "participation is always on");
+    fixture.signed = false;
     response(controller, "getLeaderboard", obj(), "leaderboard");
     verify(!fixture.calls.get(fixture.calls.size() - 1).url.contains("userId="), "anonymous public board");
     var destination = fixture.calls.get(fixture.calls.size() - 1).url;
