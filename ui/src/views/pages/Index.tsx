@@ -130,7 +130,7 @@ const SettingsPanel = ({
           size="small"
           showText
           value={String(settingsDraft.color || "#ffffff")}
-          onChange={(_, hex) => updateSettingsDraft("color", hex)}
+          onChange={(color) => updateSettingsDraft("color", color.toHexString())}
         />
       </div>
 
@@ -140,7 +140,7 @@ const SettingsPanel = ({
           size="small"
           showText
           value={String(settingsDraft.backgroundColor || "#21222b")}
-          onChange={(_, hex) => updateSettingsDraft("backgroundColor", hex)}
+          onChange={(color) => updateSettingsDraft("backgroundColor", color.toHexString())}
         />
       </div>
 
@@ -200,7 +200,7 @@ const SettingsPanel = ({
           size="small"
           showText
           value={String(settingsDraft.correctColor || "#30c9a1")}
-          onChange={(_, hex) => updateSettingsDraft("correctColor", hex)}
+          onChange={(color) => updateSettingsDraft("correctColor", color.toHexString())}
         />
       </div>
 
@@ -210,7 +210,7 @@ const SettingsPanel = ({
           size="small"
           showText
           value={String(settingsDraft.wrongColor || "#ff4d4f")}
-          onChange={(_, hex) => updateSettingsDraft("wrongColor", hex)}
+          onChange={(color) => updateSettingsDraft("wrongColor", color.toHexString())}
         />
       </div>
 
@@ -220,7 +220,7 @@ const SettingsPanel = ({
           size="small"
           showText
           value={String(settingsDraft.buttonBorderColor || "#ffffff")}
-          onChange={(_, hex) => updateSettingsDraft("buttonBorderColor", hex)}
+          onChange={(color) => updateSettingsDraft("buttonBorderColor", color.toHexString())}
         />
       </div>
 
@@ -230,7 +230,7 @@ const SettingsPanel = ({
           size="small"
           showText
           value={String(settingsDraft.canvasBrushColor || "red")}
-          onChange={(_, hex) => updateSettingsDraft("canvasBrushColor", hex)}
+          onChange={(color) => updateSettingsDraft("canvasBrushColor", color.toHexString())}
         />
       </div>
 

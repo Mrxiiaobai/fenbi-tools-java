@@ -5,6 +5,35 @@ import { useVscodeMessage } from "../hooks/useVscodeMessage";
 // Setting 类型
 export type TSetting = FenbiSetting;
 
+const applySettingStyles = (setting: TSetting) => {
+  const backgroundColor = setting.backgroundColor || "#21222b";
+  const root = document.documentElement;
+  root.style.setProperty("--primary-color", setting.color || "#ffffff");
+  root.style.setProperty("--primary-backgroundColor", backgroundColor);
+  root.style.setProperty("--primary-fontSize", `${setting.fontSize || 12}px`);
+  root.style.setProperty(
+    "--answer-correct-color",
+    setting.correctColor || "#30c9a1",
+  );
+  root.style.setProperty(
+    "--answer-wrong-color",
+    setting.wrongColor || "#ff4d4f",
+  );
+  const borderColor =
+    setting.buttonBorderColor || setting.cardBorderColor || "#ffffff";
+  root.style.setProperty("--button-border-color", borderColor);
+  root.style.setProperty("--card-border-color", borderColor);
+
+  for (const element of [
+    document.documentElement,
+    document.body,
+    document.getElementById("root"),
+    document.querySelector(".app"),
+  ]) {
+    element?.style.setProperty("background-color", backgroundColor, "important");
+  }
+};
+
 // 默认值
 const defaultSetting: TSetting = {
   color: "#ffffff",
@@ -43,42 +72,14 @@ export const SettingProvider: React.FC<{ children: React.ReactNode }> = ({
           ...prev,
           ...((message.data || {}) as TSetting),
         };
-
-        document.documentElement.style.setProperty(
-          "--primary-color",
-          nextSetting.color || "#ffffff",
-        );
-        document.documentElement.style.setProperty(
-          "--primary-backgroundColor",
-          nextSetting.backgroundColor || "#ffffff",
-        );
-        document.documentElement.style.setProperty(
-          "--primary-fontSize",
-          `${nextSetting.fontSize || 12}px`,
-        );
-        document.documentElement.style.setProperty(
-          "--answer-correct-color",
-          nextSetting.correctColor || "#30c9a1",
-        );
-        document.documentElement.style.setProperty(
-          "--answer-wrong-color",
-          nextSetting.wrongColor || "#ff4d4f",
-        );
-        const borderColor =
-          nextSetting.buttonBorderColor || nextSetting.cardBorderColor || "#ffffff";
-        document.documentElement.style.setProperty(
-          "--button-border-color",
-          borderColor,
-        );
-        document.documentElement.style.setProperty(
-          "--card-border-color",
-          borderColor,
-        );
-
         return nextSetting;
       });
     }, []),
   );
+
+  React.useEffect(() => {
+    applySettingStyles(setting);
+  }, [setting]);
 
   return (
     <SettingContext.Provider value={{ setting, setSetting }}>
